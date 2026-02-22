@@ -1,0 +1,145 @@
+.sidebar {
+    min-height: 100vh;
+    background-color: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    transition: width 0.3s ease;
+    justify-content: space-between;
+}
+
+.sidebar.extended {
+    width: 250px;
+}
+
+.sidebar.collapsed {
+    width: 72px;
+    /* collapsed icon width */
+    align-items: center;
+}
+
+.menu-icon {
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.menu-icon:hover {
+    background-color: var(--surface-hover);
+}
+
+.new-chat {
+    display: flex;
+    align-items: center;
+    background-color: var(--surface-hover);
+    border-radius: 30px;
+    padding: 10px 15px;
+    cursor: pointer;
+    color: #8e8e8e;
+    width: fit-content;
+    min-width: 40px;
+    height: 40px;
+    transition: all 0.3s;
+}
+
+.sidebar.extended .new-chat {
+    width: 140px;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.sidebar.collapsed .new-chat {
+    padding: 10px;
+    background-color: transparent;
+    justify-content: center;
+}
+
+.sidebar.collapsed .new-chat:hover {
+    background-color: var(--surface-hover);
+    border-radius: 50%;
+}
+
+.new-chat span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e3e3e3;
+}
+
+.recent-chats {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.5s;
+}
+
+.recent-title {
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.recent-entry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 50px;
+    cursor: pointer;
+    color: var(--text-primary);
+}
+
+.recent-entry:hover {
+    background-color: var(--surface-hover);
+}
+
+.recent-entry span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 160px;
+    font-size: 14px;
+}
+
+.sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bottom-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 50px;
+    cursor: pointer;
+    color: var(--text-primary);
+}
+
+.bottom-item:hover {
+    background-color: var(--surface-hover);
+}
+
+.sidebar.collapsed .bottom-item {
+    justify-content: center;
+    padding: 10px;
+}
+
+.bottom-item span {
+    font-size: 14px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

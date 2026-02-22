@@ -1,0 +1,141 @@
+.chat-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.welcome-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Center horizontally */
+    padding: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.welcome-text {
+    font-size: 56px;
+    line-height: 1.2;
+    font-weight: 600;
+    margin-bottom: 60px;
+    text-align: left;
+    /* Align text to left naturally, or center? Gemini is usually left aligned in the container but container is centered. */
+    align-self: flex-start;
+    /* Move to left within the centered container */
+}
+
+.gradient-text {
+    background: linear-gradient(to right, #4285f4, #d96570);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sub-text {
+    color: #444746;
+}
+
+.suggestions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    overflow-x: auto;
+}
+
+.suggestion-card {
+    background-color: var(--sidebar-bg);
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: flex-start;
+    transition: background-color 0.2s;
+}
+
+.suggestion-card:hover {
+    background-color: var(--surface-hover);
+}
+
+.message-bubble {
+    display: flex;
+    gap: 20px;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.message-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.message-bubble.user .message-icon {
+    background-color: var(--surface-hover);
+}
+
+.message-bubble.model .gemini-icon {
+    color: var(--accent-color);
+    animation: pulse 2s infinite;
+}
+
+.message-content {
+    flex: 1;
+    padding-top: 8px;
+    /* align with icon */
+}
+
+.message-content p {
+    margin-bottom: 10px;
+}
+
+/* Markdown Styles */
+.message-content code {
+    background-color: #2b2d31;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9em;
+}
+
+.message-content pre {
+    background-color: #1e1f20;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 10px 0;
+}
+
+.message-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}

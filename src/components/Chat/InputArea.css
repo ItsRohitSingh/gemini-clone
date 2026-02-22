@@ -1,0 +1,86 @@
+.input-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 20px;
+    background-color: var(--bg-color);
+    /* Matches main background */
+    position: relative;
+    z-index: 10;
+}
+
+.input-box {
+    background-color: var(--sidebar-bg);
+    /* Slightly lighter than bg */
+    border-radius: 25px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: flex-end;
+    /* Align bottom so textarea grows up */
+    gap: 10px;
+    transition: background-color 0.2s;
+    border: 1px solid transparent;
+    /* Potential focus state */
+}
+
+.input-box:focus-within {
+    background-color: var(--surface-hover);
+}
+
+.input-actions-left {
+    display: flex;
+    gap: 8px;
+    padding-bottom: 8px;
+    /* Align with single line text */
+}
+
+.icon-btn {
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background-color: #3c4043;
+}
+
+textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-family: inherit;
+    resize: none;
+    max-height: 200px;
+    outline: none;
+    padding: 12px 0;
+    /* Center vertically roughly */
+    line-height: 1.5;
+}
+
+textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+.send-btn {
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-secondary);
+    /* Disabled look */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    transition: all 0.2s;
+}
+
+.send-btn.active {
+    color: var(--text-primary);
+    background-color: var(--accent-color);
+}
